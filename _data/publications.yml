@@ -18,8 +18,9 @@
 
 - id: malibu3d
   title: "MALiBU3D: A Multitask Aerial LiDAR Benchmark for Large-Scale 3D Scene Understanding"
-  year: 2026
-  status: under_review
+  year: 2027
+  venue: 3DV
+  status: published
   authors:
     - louis_geist
     - elliot_vincent
@@ -32,6 +33,11 @@
     - loic_landrieu
     - me
   teaser_image: /images/publications/2027/malibu3d/teaser.jpg
+  paper_url: https://arxiv.org/abs/2612.18889
+  project_url: https://louisgeist.github.io/malibu
+  code_url: https://github.com/LouisGeist/Malibu3D
+  video_url: https://www.youtube.com/watch?v=HEHkR3Ot6hg
+  bibtex_id: geist2027malibu3d
 
 - id: forest_foundation_model
   title: "ForPT: Toward a foundation model for forest point clouds"

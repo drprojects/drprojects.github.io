@@ -1,5 +1,8 @@
 # News items shown on the website. Web only (not used in the CV).
 # `text` is the verbatim markdown body of the corresponding _news/*.md file.
+- date: 2026-12-03
+  text: "[MALIBU3D](https://louisgeist.github.io/malibu) was accepted at [3DV'27](https://3dvconf.github.io/2027)"
+
 - date: 2026-11-19
   text: "Webinar on [near real-time forest disturbance monitoring](https://www.youtube.com/watch?v=pzFHYquupHw) for [Embed2Scale](https://embed2scale.eu)"
 
