@@ -27,7 +27,7 @@
 
 - id: odadi
   title: "ODADi: Online Detection and Attribution of Forest Disturbances"
-  year: 2026
+  year: 2027
   status: under_review
   authors:
     - yohann_perron
@@ -45,7 +45,7 @@
 
 - id: atomizer_io
   title: "Atomizer-IO: Beyond Pixels, Patches and Grids"
-  year: 2026
+  year: 2027
   status: under_review
   authors:
     - hugo_riffaud_de_turkheim
@@ -59,7 +59,7 @@
 
 - id: forest_foundation_model
   title: "ForPT: Toward a foundation model for forest point clouds"
-  year: 2026
+  year: 2027
   status: under_review
   authors:
     - yuanwen_yue
@@ -80,7 +80,7 @@
 
 - id: eo_best_practices
   title: "From Machine Learning to Large-Scale EO Products: Good Practices and Guidelines for Making Maps"
-  year: 2026
+  year: 2027
   status: under_review
   authors:
     - ghjulia_sialelli
@@ -104,7 +104,7 @@
 
 - id: sdm_bias_benchmark
   title: "SAGE: A sampling-aware global evaluation benchmark for species distribution modeling"
-  year: 2026
+  year: 2027
   status: under_review
   authors:
     - emilia_arens
