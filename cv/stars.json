@@ -1,8 +1,8 @@
 {
-  "_fetched": "2026-10-23",
+  "_fetched": "2026-12-17",
   "drprojects/DeepViewAgg": {
     "forks": 24,
-    "stars": 237
+    "stars": 240
   },
   "drprojects/nora": {
     "forks": 3,
@@ -10,18 +10,18 @@
   },
   "drprojects/point_geometric_features": {
     "forks": 8,
-    "stars": 75
+    "stars": 76
   },
   "drprojects/superpoint_transformer": {
-    "forks": 138,
-    "stars": 1067
+    "forks": 143,
+    "stars": 1082
   },
   "drprojects/torch-graph-components": {
     "forks": 0,
-    "stars": 17
+    "stars": 18
   },
   "prs-eth/LitePT": {
-    "forks": 46,
-    "stars": 443
+    "forks": 47,
+    "stars": 472
   }
 }
