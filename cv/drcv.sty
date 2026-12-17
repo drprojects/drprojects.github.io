@@ -21,14 +21,12 @@
 \RequirePackage{fontawesome5}
 \RequirePackage{needspace}
 \RequirePackage{twemojis}
-\RequirePackage{ifthen}
 
 % ------------------------------- DESIGN TOKENS -----------------------------
 \definecolor{accent}{HTML}{11505E}   % deep teal — headings, links, markers
 \definecolor{accentmid}{HTML}{3E7F8C} % lighter teal — charts, meters
 \definecolor{award}{HTML}{9A6B08}    % warm gold — prizes
 \definecolor{awardbg}{HTML}{F6E3B4}  % gold tint
-\definecolor{selectbg}{HTML}{D3E7EA} % teal tint
 \definecolor{band}{HTML}{EAF1F2}     % header band tint
 \definecolor{ink}{HTML}{1A1A1A}      % body text
 \definecolor{muted}{HTML}{6B7280}    % secondary text, locations, dates
@@ -151,6 +149,10 @@
 
 % -------------------------------- SECTIONS ---------------------------------
 % \cvsection[right-hand content]{Title}
+% \cvsectionnote, when redefined, is printed in small muted type right after
+% the title, on the heading line: a key for the section (what an asterisk
+% means) that costs no vertical space. Reset it to empty after the section.
+\newcommand{\cvsectionnote}{}
 \newcommand{\cvsection}[2][]{%
   \par\addvspace{3.6mm}%
   \penalty300\Needspace*{4\baselineskip}%
@@ -158,6 +160,7 @@
   {\color{accent}\rule[-0.08em]{2.3mm}{2.3mm}}\hspace{2.1mm}%
   {\sanstext\fontsize{9.5}{11}\selectfont\bfseries\color{accent}%
    \MakeUppercase{\textls[180]{#2}}}%
+  \ifx\cvsectionnote\empty\else\hspace{3.5mm}\citemetrics{\cvsectionnote}\fi
   \ifx\relax#1\relax\else\hfill#1\fi
   \par\vspace{1.0mm}%
   {\color{accent}\rule{\textwidth}{0.7pt}}\par
@@ -219,19 +222,13 @@
 
 % Publication highlight tag. \hltag{award|selection}{label}
 % A filled chip rather than plain text: these are the prizes and honours a
-% reader should catch while skimming. Same two tones as the website.
-% The branch sits outside the tikz node — \ifthenelse cannot be expanded inside
-% a key value.
-\newcommand{\hltagbox}[3]{%
+% reader should catch while skimming. Every kind gets the same gold chip, as on
+% the website; the kind argument is kept so the template need not change.
+\newcommand{\hltag}[2]{%
   \tikz[baseline=(t.base)]{%
     \node[inner xsep=2.4pt, inner ysep=1.7pt, rounded corners=1.6pt,
-          fill=#1, text=#2] (t)
-      {\sanstext\fontsize{6.6}{7.4}\selectfont\bfseries #3};}%
-}
-\newcommand{\hltag}[2]{%
-  \ifthenelse{\equal{#1}{award}}%
-    {\hltagbox{awardbg}{award}{#2}}%
-    {\hltagbox{selectbg}{accent}{#2}}%
+          fill=awardbg, text=award] (t)
+      {\sanstext\fontsize{6.6}{7.4}\selectfont\bfseries #2};}%
 }
 
 % Connector in the research strip: "methods FOR applications". Plain body text

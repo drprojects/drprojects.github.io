@@ -93,6 +93,11 @@ pariscite:
   short: Paris Cité
   url: https://u-paris.fr
 
+unigraz:
+  name: University of Graz
+  short: Uni Graz
+  url: https://www.uni-graz.at
+
 # --- companies and labs ----------------------------------------------------
 engie:
   name: ENGIE

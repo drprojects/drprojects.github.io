@@ -38,6 +38,12 @@ html[data-theme="dark"]  { --dr-muted: #9ba7b3; }
   margin: 0 0 1.9em;
 }
 
+/* An intro followed by a legend: the legend's hairline already separates the
+   header from the list, so the intro only needs a normal paragraph gap. */
+.page-intro:has(+ .type-legend) {
+  margin-bottom: 0.9em;
+}
+
 /* A section heading is a smaller page title, not a different species: same
    family and weight as .page__title, same text colour, just smaller. The
    previous uppercase + letterspaced + accent-blue treatment matched nothing

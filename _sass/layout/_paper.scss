@@ -70,6 +70,13 @@
   text-align: left;
 }
 
+/* Equal contribution: an asterisk after each name, explained once in the
+   legend at the top of the Publications page. */
+.eq-mark {
+  font-weight: 700;
+  margin-left: 0.05em;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .paper-entry .left-div,
@@ -82,9 +89,9 @@
 /* ==========================================================================
    PUBLICATION HIGHLIGHTS
    Prizes and selection markers, as small tags with the same geometry as the
-   date chips on the News page. Awards get a warm tone so that winning a prize
-   does not look the same as being given an oral slot; both tones are redefined
-   for dark mode, where the light-mode gold is unreadable.
+   date chips on the News page. Every highlight uses the same gold chip; only
+   awards add a trophy (see archive-single-publication.html). The tone is
+   redefined for dark mode, where the light-mode gold is unreadable.
    ========================================================================== */
 
 .hl {
@@ -99,14 +106,11 @@
   white-space: nowrap;
 }
 
-.hl--award     { background: #f6d68a; color: #5a4108; }
-.hl--selection { background: #bfe3e8; color: #0d434e; }
+.hl { background: #f6d68a; color: #5a4108; }
 
 /* Dark mode needs its own values: the light gold is unreadable on a dark
-   ground, and a dark teal chip sits so close to the page and link colours that
-   it stops reading as a chip at all. Both are inverted to a bright fill with
-   dark text so they read as solid blocks. */
+   ground. It is inverted to a bright fill with dark text so it reads as a
+   solid block. */
 html[data-theme="dark"] {
-  .hl--award     { background: #e8b84b; color: #3b2a02; }
-  .hl--selection { background: #56c8d6; color: #06333a; }
+  .hl { background: #e8b84b; color: #3b2a02; }
 }

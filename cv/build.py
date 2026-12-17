@@ -231,115 +231,10 @@ def validate_references(data):
             if ref not in people:
                 errors.append(f"publications.yml [{pub.get('id')}]: unknown author "
                               f"'{ref}'")
-
-    for source in ("leadership", "grants"):
-        for item in data[source]:
-            ref = item.get("organization")
-            if ref and ref not in orgs:
-                errors.append(f"{source}.yml [{item.get('title')}]: unknown "
-                              f"organization '{ref}'")
-
-    pubs = publication_index(data)
-    for source in ("talks", "code"):
-        for item in data[source]:
-            ref = item.get("publication")
-            if ref and ref not in pubs:
-                errors.append(f"{source}.yml: unknown publication '{ref}'")
-
-    if errors:
-        print("\n  broken references:", file=sys.stderr)
-        for e in errors:
-            print(f"    {e}", file=sys.stderr)
-        sys.exit(f"\n{len(errors)} unresolved reference(s); nothing was written.")
-
-
-def person_name(data, key):
-    """'First Last' for an authors.yml key."""
-    e = data["authors"][key]
-    return f"{e.get('first_name', '')} {e.get('last_name', '')}".strip()
-
-
-def org_label(data, key, short=True):
-    """Display name for an organizations.yml key."""
-    e = data["organizations"][key]
-    return e.get("short") if short and e.get("short") else e["name"]
-
-
-def entity_label(data, key, short=True):
-    """Resolve a key that may name either a person or an organisation."""
-    if key in data["authors"]:
-        return person_name(data, key)
-    if key in data["organizations"]:
-        return org_label(data, key, short)
-    raise KeyError(key)
-
-
-def validate_empty_entries(data):
-    """Catch a stray "-" in a YAML list, which parses to a null entry.
-
-    Without this the failure surfaces much later as an opaque Jinja error such
-    as "'None' has no attribute 'year'".
-    """
-    bad = [
-        f"{name}.yml: entry {i + 1} is empty (a stray '-'?)"
-        for name in DATASETS
-        for i, item in enumerate(data[name])
-        if isinstance(data[name], list) and item is None
-    ]
-    if bad:
-        for line in bad:
-            print(f"    {line}", file=sys.stderr)
-        sys.exit(f"\n{len(bad)} empty entr(y/ies); nothing was written.")
-
-
-def validate_references(data):
-    """Fail the build on any key that does not resolve.
-
-    Every cross-file link is a key, not a name. Names drift -- that is how the
-    link to Loic Landrieu's homepage silently vanished when the spelling was
-    normalised. Keys cannot drift silently, provided we actually check them.
-    """
-    people, orgs = data["authors"], data["organizations"]
-    errors = []
-
-    for key, person in people.items():
-        if isinstance(person, dict) and person.get("org") not in (None, *orgs):
-            errors.append(f"authors.yml: {key}.org -> unknown organization "
-                          f"'{person['org']}'")
-
-    for group in data["supervision"]["groups"]:
-        for member in group["members"]:
-            if "person" in member and member["person"] not in people:
-                errors.append(f"supervision.yml [{group['id']}]: unknown person "
-                              f"'{member['person']}'")
-            if "organization" in member and member["organization"] not in orgs:
-                errors.append(f"supervision.yml [{group['id']}]: unknown organization "
-                              f"'{member['organization']}'")
-            for ref in member.get("with", []):
-                if ref not in people and ref not in orgs:
-                    errors.append(f"supervision.yml [{group['id']}]: unknown 'with' "
-                                  f"reference '{ref}'")
-
-    for position in data["positions"]:
-        for who in position.get("people", []):
-            if who.get("person") not in people:
-                errors.append(f"positions.yml: unknown person '{who.get('person')}'")
-        for ref in position.get("organizations", []):
-            if ref not in orgs:
-                errors.append(f"positions.yml [{position.get('title')}]: unknown "
-                              f"organization '{ref}'")
-
-    for entry in data["education"]:
-        ref = entry.get("organization")
-        if ref and ref not in orgs:
-            errors.append(f"education.yml [{entry.get('degree')}]: unknown "
-                          f"organization '{ref}'")
-
-    for pub in data["publications"]:
-        for ref in pub.get("authors", []):
-            if ref not in people:
-                errors.append(f"publications.yml [{pub.get('id')}]: unknown author "
-                              f"'{ref}'")
+        for ref in pub.get("equal_contribution", []):
+            if ref not in pub.get("authors", []):
+                errors.append(f"publications.yml [{pub.get('id')}]: equal_contribution "
+                              f"names '{ref}', who is not in its authors")
 
     for source in ("leadership", "grants"):
         for item in data[source]:
@@ -372,115 +267,6 @@ def published_paper_count(publications):
         1 for p in publications
         if p.get("status") not in ("thesis", "under_review")
     )
-
-
-def person_name(data, key):
-    """'First Last' for an authors.yml key."""
-    e = data["authors"][key]
-    return f"{e.get('first_name', '')} {e.get('last_name', '')}".strip()
-
-
-def org_label(data, key, short=True):
-    """Display name for an organizations.yml key."""
-    e = data["organizations"][key]
-    return e.get("short") if short and e.get("short") else e["name"]
-
-
-def entity_label(data, key, short=True):
-    """Resolve a key that may name either a person or an organisation."""
-    if key in data["authors"]:
-        return person_name(data, key)
-    if key in data["organizations"]:
-        return org_label(data, key, short)
-    raise KeyError(key)
-
-
-def validate_empty_entries(data):
-    """Catch a stray "-" in a YAML list, which parses to a null entry.
-
-    Without this the failure surfaces much later as an opaque Jinja error such
-    as "'None' has no attribute 'year'".
-    """
-    bad = [
-        f"{name}.yml: entry {i + 1} is empty (a stray '-'?)"
-        for name in DATASETS
-        for i, item in enumerate(data[name])
-        if isinstance(data[name], list) and item is None
-    ]
-    if bad:
-        for line in bad:
-            print(f"    {line}", file=sys.stderr)
-        sys.exit(f"\n{len(bad)} empty entr(y/ies); nothing was written.")
-
-
-def validate_references(data):
-    """Fail the build on any key that does not resolve.
-
-    Every cross-file link is a key, not a name. Names drift -- that is how the
-    link to Loic Landrieu's homepage silently vanished when the spelling was
-    normalised. Keys cannot drift silently, provided we actually check them.
-    """
-    people, orgs = data["authors"], data["organizations"]
-    errors = []
-
-    for key, person in people.items():
-        if isinstance(person, dict) and person.get("org") not in (None, *orgs):
-            errors.append(f"authors.yml: {key}.org -> unknown organization "
-                          f"'{person['org']}'")
-
-    for group in data["supervision"]["groups"]:
-        for member in group["members"]:
-            if "person" in member and member["person"] not in people:
-                errors.append(f"supervision.yml [{group['id']}]: unknown person "
-                              f"'{member['person']}'")
-            if "organization" in member and member["organization"] not in orgs:
-                errors.append(f"supervision.yml [{group['id']}]: unknown organization "
-                              f"'{member['organization']}'")
-            for ref in member.get("with", []):
-                if ref not in people and ref not in orgs:
-                    errors.append(f"supervision.yml [{group['id']}]: unknown 'with' "
-                                  f"reference '{ref}'")
-
-    for position in data["positions"]:
-        for who in position.get("people", []):
-            if who.get("person") not in people:
-                errors.append(f"positions.yml: unknown person '{who.get('person')}'")
-        for ref in position.get("organizations", []):
-            if ref not in orgs:
-                errors.append(f"positions.yml [{position.get('title')}]: unknown "
-                              f"organization '{ref}'")
-
-    for entry in data["education"]:
-        ref = entry.get("organization")
-        if ref and ref not in orgs:
-            errors.append(f"education.yml [{entry.get('degree')}]: unknown "
-                          f"organization '{ref}'")
-
-    for pub in data["publications"]:
-        for ref in pub.get("authors", []):
-            if ref not in people:
-                errors.append(f"publications.yml [{pub.get('id')}]: unknown author "
-                              f"'{ref}'")
-
-    for source in ("leadership", "grants"):
-        for item in data[source]:
-            ref = item.get("organization")
-            if ref and ref not in orgs:
-                errors.append(f"{source}.yml [{item.get('title')}]: unknown "
-                              f"organization '{ref}'")
-
-    pubs = publication_index(data)
-    for source in ("talks", "code"):
-        for item in data[source]:
-            ref = item.get("publication")
-            if ref and ref not in pubs:
-                errors.append(f"{source}.yml: unknown publication '{ref}'")
-
-    if errors:
-        print("\n  broken references:", file=sys.stderr)
-        for e in errors:
-            print(f"    {e}", file=sys.stderr)
-        sys.exit(f"\n{len(errors)} unresolved reference(s); nothing was written.")
 
 
 def publication_histogram(publications):
@@ -516,22 +302,25 @@ def for_cv(items, default=True):
 AUTHOR_LIST_LIMIT = 12
 
 
-def author_names(data, keys, me_key="me"):
+def author_names(data, keys, me_key="me", equal=()):
     """Resolve author keys to 'F. Last' strings, marking the CV owner.
 
     Long lists are truncated: a 27-author review otherwise occupies more lines
     than a first-author CVPR paper, so the weakest entry becomes the visually
     largest. The owner is always kept visible, wherever they sit in the order.
-    Returns (name, is_me, is_ellipsis) triples.
+    Authors listed in `equal` (a publication's equal_contribution) get an
+    asterisk. Returns (name, is_me, is_ellipsis) triples.
     """
     def render(key):
         person = data["authors"].get(key)
         if person is None:
-            return tex(key)
-        first = str(person.get("first_name", "")).strip()
-        last = str(person.get("last_name", "")).strip()
-        initials = " ".join(f"{p[0]}." for p in first.split() if p)
-        return tex(f"{initials} {last}".strip())
+            name = tex(key)
+        else:
+            first = str(person.get("first_name", "")).strip()
+            last = str(person.get("last_name", "")).strip()
+            initials = " ".join(f"{p[0]}." for p in first.split() if p)
+            name = tex(f"{initials} {last}".strip())
+        return name + (r"\textsuperscript{*}" if key in equal else "")
 
     total = len(keys)
     if total <= AUTHOR_LIST_LIMIT:
@@ -639,7 +428,7 @@ def build(offline: bool, keep_tex: bool) -> int:
         d=data,
         stars=stars,
         for_cv=for_cv,
-        author_names=lambda keys: author_names(data, keys),
+        author_names=lambda keys, equal=(): author_names(data, keys, equal=equal),
         today=date.today(),
     )
 

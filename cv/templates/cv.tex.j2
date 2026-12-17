@@ -92,6 +92,7 @@
 ((* set pubs = for_cv(d.publications) *))
 
 ((* set m = p.get('metrics', {}) *))
+((* if pubs | selectattr('equal_contribution', 'defined') | list *))\renewcommand{\cvsectionnote}{\textsuperscript{*}equal contribution}((* endif *))
 \cvsection[((* if m.get('show') *))\citemetrics{((( m.citations ))) citations\cvsep h-index ((( m.h_index )))((* if m.get('updated') *))\cvsep ((( m.source | tex ))), ((( m.updated.strftime('%b %Y') )))((* endif *))}((* endif *))]{Publications}
 ((# Under-review papers stay in the year list; the venue slot says so. #))
 ((* set ns = namespace(year=0) *))
@@ -99,7 +100,7 @@
 ((* set showyear = x.get('year') != ns.year *))((* set ns.year = x.get('year') *))
 \entry{((* if showyear *))((( x.get('year') )))((* endif *))}{%
   \etitle{((( x.title | tex )))} \\
-  \eauth{((* for name, is_me, gap in author_names(x.authors) *))((* if gap *))\dots((* elif is_me *))\textbf{((( name )))}((* else *))((( name )))((* endif *))((* if not loop.last *)), ((* endif *))((* endfor *))} \\
+  \eauth{((* for name, is_me, gap in author_names(x.authors, x.get('equal_contribution', [])) *))((* if gap *))\dots((* elif is_me *))\textbf{((( name )))}((* else *))((( name )))((* endif *))((* if not loop.last *)), ((* endif *))((* endfor *))} \\
   ((* if x.get('status') == 'under_review' *))\eorgalt{Under review}%
   ((* elif x.get('status') == 'thesis' *))\eorg{PhD Thesis((* if x.get('venue') *)), ((( x.get('venue') | tex )))((* endif *))}%
   ((* else *))\eorg{((( x.get('venue_long') | default(x.get('venue'), true) | tex )))}((* endif *))%
@@ -111,10 +112,13 @@
   ((* if x.get('paper_url') *))((* set links = links + [(x.get('paper_url'), 'Paper')] *))((* endif *))
   ((* if x.get('project_url') *))((* set links = links + [(x.get('project_url'), 'Project')] *))((* endif *))
   ((* if x.get('code_url') *))((* set links = links + [(x.get('code_url'), 'Code')] *))((* endif *))
+  ((* if x.get('demo_url') *))((* set links = links + [(x.get('demo_url'), 'Demo')] *))((* endif *))
   ((* if links *)) \emeta{\;·\;} ((* for u, label in links *))\elink{((( u )))}{((( label )))}((* if not loop.last *))\elinksep((* endif *))((* endfor *))((* endif *))
   ((* endif *))
 }
 ((* endfor *))
+
+\renewcommand{\cvsectionnote}{}
 
 ((# ----------------------------------------------------------- supervision #))
 \cvsection{Collaboration \& Supervision}

@@ -11,6 +11,17 @@ author_profile: true
 <p class="page-intro">Also on my <a href="{{ site.data.profile.links.scholar }}">Google Scholar profile</a>.</p>
 {% endif %}
 
+{% comment %}
+  Legend for the marks used in the list, in the same style as the type legend
+  on the Talks page. Shown only when some paper uses the mark.
+{% endcomment %}
+{% assign equal_pubs = site.data.publications | where_exp: "p", "p.equal_contribution" %}
+{% if equal_pubs.size > 0 %}
+<div class="type-legend">
+  <span class="type-legend__item"><span><sup class="eq-mark">*</sup>&nbsp;Equal contribution</span></span>
+</div>
+{% endif %}
+
 {% comment %} Source of truth: _data/publications.yml (shared with the PDF CV). {% endcomment %}
 {% for item in site.data.publications %}
   {% unless item.web == false %}
