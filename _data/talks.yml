@@ -21,6 +21,7 @@
   venue: ZurichCV talks
   venue_url: https://zurich.tech/events/zurichcv-16
   location: Zurich, Switzerland
+  cv: true
 - date: 2026-11-19
   type: poster
   title: Forest biomass disturbance monitoring with Earth Observation embeddings
