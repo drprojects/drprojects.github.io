@@ -14,6 +14,21 @@
 # `publication: <id>` points at an entry in publications.yml; the talk then
 # inherits that paper's project URL instead of repeating it. An explicit
 # `title_url:` still wins when a talk links somewhere else.
+- date: 2027-01-20
+  type: invited
+  title: 'Point clouds are not images: lessons from efficient 3D deep learning'
+  publication: superpoint_transformer
+  venue: ZurichCV talks
+  venue_url: https://zurich.tech/events/zurichcv-16
+  location: Zurich, Switzerland
+- date: 2026-11-19
+  type: poster
+  title: Forest biomass disturbance monitoring with Earth Observation embeddings
+  publication: odadi
+  venue: Embed2Scale webinar
+  venue_url: https://www.youtube.com/watch?v=pzFHYquupHw
+  location: Virtual
+  cv: true
 - date: 2026-12-03
   type: poster
   title: 'Embed2Scale: EO Embeddings & Tools for Real-World Applications'
