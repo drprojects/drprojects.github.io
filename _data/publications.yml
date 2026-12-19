@@ -231,8 +231,7 @@
   title: "SSL4Eco: A Global Seasonal Dataset for Geospatial Foundation Models in Ecology"
   date: 2025-06-01
   year: 2025
-  venue: CVPR
-  venue_long: "CVPR workshop EarthVision"
+  venue: "CVPR workshop EarthVision"
   status: published
   authors:
     - elena_plekhanova
@@ -273,8 +272,7 @@
   title: "Climplicit: Climatic Implicit Embeddings for Global Ecological Tasks"
   date: 2025-05-01
   year: 2025
-  venue: ICLR
-  venue_long: "ICLR workshop Tackling Climate Change with Machine Learning"
+  venue: "ICLR workshop Tackling Climate Change with Machine Learning"
   status: published
   authors:
     - johannes_dollinger
