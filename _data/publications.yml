@@ -2,6 +2,46 @@
 # Union of the website _publications/*.md front matter and the CV LaTeX
 # (academic_resume/text/3__publications.tex). Ordered reverse-chronologically.
 
+- id: odadi
+  title: "ODADi: Online Detection and Attribution of Forest Disturbances"
+  year: 2027
+  status: under_review
+  authors:
+    - yohann_perron
+    - me
+    - jonas_viehweger
+    - manuela_hirschmugl
+    - loic_landrieu
+    - jan_dirk_wegner
+  equal_contribution: [yohann_perron, me]
+  teaser_image: /images/publications/2026/odadi/teaser.jpg
+  teaser_video: /images/publications/2026/odadi/teaser.mp4
+  code_url: https://github.com/embed2scale/odadi
+  project_url: https://embed2scale.github.io/odadi
+  paper_url: http://arxiv.org/abs/2612.29827
+
+- id: forpt
+  title: "ForPT: Toward a foundation model for forest point clouds"
+  year: 2027
+  status: under_review
+  authors:
+    - yuanwen_yue
+    - stefano_puliti
+    - me
+    - atakan_topaloglu
+    - binbin_xiang
+    - maciej_wielgosz
+    - jan_dirk_wegner
+    - rasmus_astrup
+    - christian_rupprecht
+    - konrad_schindler
+  equal_contribution: [stefano_puliti, me]
+  teaser_image: /images/publications/2026/fom3d/teaser.png
+  paper_url: https://arxiv.org/abs/2609.24787
+  project_url: https://prs-eth.github.io/ForPT
+  code_url: https://github.com/prs-eth/ForPT
+  demo_url: https://huggingface.co/spaces/prs-eth/ForPT
+
 - id: malibu3d
   title: "MALiBU3D: A Multitask Aerial LiDAR Benchmark for Large-Scale 3D Scene Understanding"
   year: 2027
@@ -25,24 +65,6 @@
   video_url: https://www.youtube.com/watch?v=HEHkR3Ot6hg
   bibtex_id: geist2027malibu3d
 
-- id: odadi
-  title: "ODADi: Online Detection and Attribution of Forest Disturbances"
-  year: 2027
-  status: under_review
-  authors:
-    - yohann_perron
-    - me
-    - jonas_viehweger
-    - manuela_hirschmugl
-    - loic_landrieu
-    - jan_dirk_wegner
-  equal_contribution: [yohann_perron, me]
-  teaser_image: /images/publications/2026/odadi/teaser.jpg
-  teaser_video: /images/publications/2026/odadi/teaser.mp4
-  code_url: https://github.com/embed2scale/odadi
-  project_url: https://embed2scale.github.io/odadi/
-  # paper_url: arXiv link, added at the release
-
 - id: atomizer_io
   title: "Atomizer-IO: Beyond Pixels, Patches and Grids"
   year: 2027
@@ -56,28 +78,6 @@
     - diego_marcos
   teaser_image: /images/publications/2027/atomizer_io/teaser.jpg
   paper_url: https://arxiv.org/abs/2609.40320
-
-- id: forest_foundation_model
-  title: "ForPT: Toward a foundation model for forest point clouds"
-  year: 2027
-  status: under_review
-  authors:
-    - yuanwen_yue
-    - stefano_puliti
-    - me
-    - atakan_topaloglu
-    - binbin_xiang
-    - maciej_wielgosz
-    - jan_dirk_wegner
-    - rasmus_astrup
-    - christian_rupprecht
-    - konrad_schindler
-  equal_contribution: [stefano_puliti, me]
-  teaser_image: /images/publications/2026/fom3d/teaser.png
-  paper_url: https://arxiv.org/abs/2609.24787
-  project_url: https://prs-eth.github.io/ForPT
-  code_url: https://github.com/prs-eth/ForPT
-  demo_url: https://huggingface.co/spaces/prs-eth/ForPT
 
 - id: eo_best_practices
   title: "From Machine Learning to Large-Scale EO Products: Good Practices and Guidelines for Making Maps"
