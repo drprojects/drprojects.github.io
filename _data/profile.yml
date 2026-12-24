@@ -72,7 +72,7 @@ cv_options:
 # Delete the block or set `show: false` to hide it from the CV.
 metrics:
   show: true
-  citations: 487
-  h_index: 7
+  citations: 636
+  h_index: 8
   source: Google Scholar
-  updated: 2026-09-09
+  updated: 2026-12-23
