@@ -1,5 +1,5 @@
 {
-  "_fetched": "2026-12-24",
+  "_fetched": "2026-12-29",
   "drprojects/DeepViewAgg": {
     "forks": 24,
     "stars": 240
@@ -13,7 +13,7 @@
     "stars": 76
   },
   "drprojects/superpoint_transformer": {
-    "forks": 143,
+    "forks": 142,
     "stars": 1084
   },
   "drprojects/torch-graph-components": {
@@ -22,6 +22,6 @@
   },
   "prs-eth/LitePT": {
     "forks": 47,
-    "stars": 477
+    "stars": 478
   }
 }
