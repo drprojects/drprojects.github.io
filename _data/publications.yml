@@ -65,8 +65,8 @@
   video_url: https://www.youtube.com/watch?v=HEHkR3Ot6hg
   bibtex_id: geist2027malibu3d
 
-- id: atomizer_io
-  title: "Atomizer-IO: Beyond Pixels, Patches and Grids"
+- id: spears
+  title: "SPEARS: Spatially Placed Encodings of Atomic Remote Sensing data"
   year: 2027
   status: under_review
   authors:
@@ -76,7 +76,7 @@
     - me
     - roberto_interdonato
     - diego_marcos
-  teaser_image: /images/publications/2027/atomizer_io/teaser.jpg
+  teaser_image: /images/publications/2027/spears/teaser.jpg
   paper_url: https://arxiv.org/abs/2609.40320
 
 - id: eo_best_practices
